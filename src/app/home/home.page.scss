@@ -1,27 +1,161 @@
-#container {
+ion-content {
+  --background: #f6f1e7;
+}
+
+.apresentacao {
   text-align: center;
+  margin-bottom: 16px;
 
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
+  h1 {
+    margin: 8px 0 4px;
+    font-size: 22px;
+    font-weight: 700;
+    color: #4a1f2b;
+  }
+
+  p {
+    margin: 0 0 16px;
+    font-size: 14px;
+    color: #6b5b4a;
+  }
+
+  ion-button {
+    --background: #7b1f30;
+    --border-radius: 12px;
+    --box-shadow: 0 6px 14px rgba(123, 31, 48, 0.25);
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    text-transform: none;
+  }
 }
 
-#container strong {
-  font-size: 20px;
-  line-height: 26px;
+.estado {
+  text-align: center;
+  margin: 16px 0;
 }
 
-#container p {
-  font-size: 16px;
-  line-height: 22px;
+.carregando {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: #6b5b4a;
 
-  color: #8c8c8c;
+  ion-spinner {
+    color: #7b1f30;
+    width: 42px;
+    height: 42px;
+  }
 
-  margin: 0;
+  p {
+    margin: 0;
+    font-size: 14px;
+  }
 }
 
-#container a {
-  text-decoration: none;
+.erro {
+  border-left: 4px solid var(--ion-color-danger);
+
+  ion-card-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+
+    p {
+      margin: 0;
+      font-size: 14px;
+    }
+  }
 }
+
+.detalhes {
+  margin: 16px 0 20px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 24px rgba(74, 31, 43, 0.18);
+
+  img {
+    display: block;
+    width: 100%;
+    max-height: 280px;
+    object-fit: contain;
+    background: #eee6d8;
+    padding: 14px;
+    box-sizing: border-box;
+  }
+
+  ion-card-title {
+    font-size: 20px;
+    color: #4a1f2b;
+  }
+
+  ion-card-subtitle {
+    color: #a1792c;
+    font-weight: 600;
+  }
+
+  .ano {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    font-size: 14px;
+    color: #6b5b4a;
+
+    ion-icon {
+      color: #a1792c;
+      font-size: 18px;
+    }
+  }
+}
+
+.lista-livros {
+  border-radius: 16px;
+  overflow: hidden;
+  padding: 0;
+
+  ion-list-header {
+    padding-bottom: 4px;
+
+    ion-label {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      color: #8a7260;
+    }
+  }
+
+  ion-item {
+    --background: #fffdf9;
+    --min-height: 64px;
+    --padding-start: 14px;
+    --inner-padding-end: 14px;
+    cursor: pointer;
+
+    h2 {
+      font-size: 15px;
+      font-weight: 600;
+      color: #3f2a20;
+    }
+
+    p {
+      font-size: 13px;
+      color: #8a7260;
+      margin-top: 2px;
+    }
+
+    ion-icon[slot='start'] {
+      font-size: 22px;
+      margin-right: 8px;
+    }
+
+    &.selecionado {
+      --background: #f3e3e7;
+      border-left: 4px solid #7b1f30;
+      --padding-start: 10px;
+    }
+  }
+}
+

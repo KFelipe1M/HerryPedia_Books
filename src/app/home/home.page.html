@@ -1,20 +1,71 @@
 <ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
+  <ion-toolbar color="tertiary">
+    <ion-title>Biblioteca Harry Potter</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content [fullscreen]="true" class="ion-padding">
+  <section class="apresentacao">
+    <h1>HerryPedia Books</h1>
+    <p>Consulte a PotterAPI e conheça os livros da saga Harry Potter.</p>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+    <ion-button expand="block" size="large" (click)="buscarLivros()" [disabled]="carregando">
+      <ion-icon slot="start" name="search-outline"></ion-icon>
+      Buscar Livros
+    </ion-button>
+  </section>
+
+  <div class="estado carregando" *ngIf="carregando">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Buscando livros...</p>
   </div>
+
+  <ion-card class="estado erro" color="light" *ngIf="erro && !carregando">
+    <ion-card-content>
+      <ion-text color="danger">
+        <p>{{ erro }}</p>
+      </ion-text>
+      <ion-button fill="outline" size="small" (click)="buscarLivros()">
+        Tentar novamente
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card class="detalhes" *ngIf="livroSelecionado as livro">
+    <img [src]="livro.cover" [alt]="'Capa do livro ' + livro.title" />
+    <ion-card-header>
+      <ion-card-subtitle>Livro {{ livro.number }}</ion-card-subtitle>
+      <ion-card-title>{{ livro.title }}</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <p class="ano">
+        <ion-icon name="calendar-outline"></ion-icon>
+        Ano de publicação: <strong>{{ livro.ano }}</strong>
+      </p>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-list class="lista-livros" *ngIf="!carregando && livros.length > 0">
+    <ion-list-header>
+      <ion-label>{{ livros.length }} livros encontrados</ion-label>
+    </ion-list-header>
+
+    <ion-item
+      *ngFor="let livro of livros; trackBy: trackByNumero"
+      button
+      detail="true"
+      (click)="selecionarLivro(livro)"
+      [class.selecionado]="livro.number === livroSelecionado?.number"
+    >
+      <ion-icon slot="start" name="book-outline" color="tertiary"></ion-icon>
+      <ion-label>
+        <h2>{{ livro.title }}</h2>
+        <p>{{ livro.ano }}</p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+  <p class="vazio" *ngIf="jaBuscou && !carregando && !erro && livros.length === 0">
+    Nenhum livro encontrado.
+  </p>
 </ion-content>
