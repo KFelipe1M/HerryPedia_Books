@@ -1,0 +1,7 @@
+{
+  "name": "HerryPedia_Books",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
